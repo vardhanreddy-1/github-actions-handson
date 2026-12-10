@@ -4,8 +4,9 @@ on:
     push:
         branches:
             - main
-        branches-ignore: 
-            - 'dev/*'
+        #commented out because only one event can be provided at time either branch or branches-ignore
+        # branches-ignore: 
+        #     - 'dev/*'
 
 jobs:
     build:
