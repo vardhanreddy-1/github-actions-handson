@@ -1,0 +1,32 @@
+name: 'Daily GHA0 workflow'
+
+on:
+    push:
+        branches:
+            - main
+        branches-ignore: 
+            - 'dev/*'
+
+jobs:
+    build:
+        name: 'Build'
+        runs-on: 'ubuntu-latest'
+        steps:
+            - name: 'Checkout step'
+              uses: actions/checkout@v7
+            - name: 'Set output'
+              id: ver
+              run: |
+                    echo " ::set-output name=version::1.0.${{github.run_number}}"
+            - run: |
+                echo "Commit: ${{github.event.head_commit.message}}"
+    report:
+        runs-on: 'ubuntu-latest'
+        steps:
+            - run: |
+                    echo "Built version ${{needs.build.outputs.version}}"
+
+
+
+
+

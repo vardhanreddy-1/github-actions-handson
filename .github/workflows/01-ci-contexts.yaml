@@ -2,8 +2,7 @@ name: "01-Understanding Contexts"
 
 #Trigger - Repository Event
 on:
-    push
-
+    workflow_dispatch
 jobs:
     event-info-job:
         name: "Event Information Job"

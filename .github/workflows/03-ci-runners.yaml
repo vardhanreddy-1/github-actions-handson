@@ -1,8 +1,7 @@
 name: "03-Understanding Runners"
 
 on:
-    push:
-
+    workflow_dispatch
 jobs:
     runner-details-job:
         name: "Details of a runner"
