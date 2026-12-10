@@ -25,9 +25,7 @@ jobs:
         runs-on: 'ubuntu-latest'
         steps:
             - run: |
-                    echo "Built version ${{needs.build.outputs.version}}"
-
-
+                    echo "Built version ${{needs.build.outputs.ver}}"
 
 
 
