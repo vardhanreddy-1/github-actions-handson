@@ -1,80 +1,27 @@
-name: 'Daily GHA0 workflow'
+name: Build and Report
 
 on:
-    push:
-        branches:
-            - main
+  push:
+    branches: [ main ]
 
 jobs:
-    build:
-        runs-on: 'ubuntu-latest'
-        outputs:
-            version_tag: ${{ steps.version.outputs.version}}
-        steps:
-            - name: 'checkout step'
-              uses: actions/checkout@v4
-            - id: version
-              run: |
-                    echo "version=1.0.${{ github.run_number }}" >> $GITHUB_OUTPUT
-            - name: 'Show commit message'
-              run: |
-                    echo "Commit: ${{ github.event.head_commit.message}}"
-    report:
-        runs-on: 'ubuntu-latest'
-        needs: build
-        steps:
-            - run: |
-                    echo "Built version number ${{ needs.build.outputs.version_tag}}"
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+        version: ${{ steps.version.outputs.version}}
+    steps:
+      #step-0 checkout the repo
+      - uses: actions/checkout@v3
+      #step-1 set the version output
+      - id: version
+        run: echo "version=1.0.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+      - name: Commit message
+        env:
+            COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: echo $COMMIT_MSG
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# on:
-#     push:
-#         branches:
-#             - main
-#         #commented out because only one event can be provided at time either branch or branches-ignore
-#         # branches-ignore: 
-#         #     - 'dev/*'
-
-# jobs:
-#     build:
-#         name: 'Build'
-#         runs-on: 'ubuntu-latest'
-#         steps:
-#             - name: 'Checkout step'
-#               uses: actions/checkout@v7
-#             - name: 'Set output'
-#               id: ver
-#               run: |
-#                     echo " ::set-output name=version::1.0.${{github.run_number}}"
-#             - run: |
-#                 echo "Commit: ${{github.event.head_commit.message}}"
-#     report:
-#         runs-on: 'ubuntu-latest'
-#         needs: build
-#         steps:
-#             - run: |
-#                     echo "Built version ${{needs.build.outputs.ver}}"
+  report:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - run: echo "Built version ${{ needs.build.outputs.version }}"
